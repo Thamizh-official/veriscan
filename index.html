@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeriScan — Smart Product Authenticity & Expiry Checker</title>
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Glow Gradients in Background -->
+      <div class="bg-glow bg-glow-1"></div>
+      <div class="bg-glow bg-glow-2"></div>
+
+      <!-- App Header -->
+      <header class="app-header">
+        <div class="logo-area">
+          <div class="logo-icon">
+            <i data-lucide="scan-line"></i>
+          </div>
+          <div class="logo-text">
+            <h1>VeriScan</h1>
+            <span class="tagline">Anti-Counterfeit & Expiry Protection</span>
+          </div>
+        </div>
+        
+        <!-- Live Statistics Panel -->
+        <div class="stats-panel">
+          <div class="stat-card">
+            <span class="stat-value" id="stat-scans">0</span>
+            <span class="stat-label">Scans</span>
+          </div>
+          <div class="stat-card stat-genuine">
+            <span class="stat-value" id="stat-genuine">0</span>
+            <span class="stat-label">Genuine</span>
+          </div>
+          <div class="stat-card stat-alerts">
+            <span class="stat-value" id="stat-alerts">0</span>
+            <span class="stat-label">Alerts</span>
+          </div>
+        </div>
+
+        <!-- Audio & Settings -->
+        <div class="header-controls">
+          <button id="btn-sound-toggle" class="control-btn" title="Toggle Sound Feedback">
+            <i data-lucide="volume-2"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Layout Grid -->
+      <main class="app-main">
+        
+        <!-- Left Side: Scanner & Simulator -->
+        <section class="scanner-section">
+          <div class="glass-card scanner-card">
+            <div class="card-header">
+              <div class="header-title">
+                <i data-lucide="aperture"></i>
+                <h2>Live Verification Scanner</h2>
+              </div>
+              <div class="scan-source-toggles">
+                <button id="toggle-camera" class="toggle-btn active">Camera</button>
+                <button id="toggle-upload" class="toggle-btn">Upload Image</button>
+              </div>
+            </div>
+
+            <!-- Scanner Viewport -->
+            <div class="scanner-viewport-wrapper">
+              <div id="scanner-view" class="scanner-view active">
+                <div id="reader" style="width: 100%; border: none;"></div>
+                
+                <!-- Laser line & target corners for overlay -->
+                <div class="scanner-overlay" id="scanner-overlay">
+                  <div class="scanner-laser"></div>
+                  <div class="scanner-corner corner-tl"></div>
+                  <div class="scanner-corner corner-tr"></div>
+                  <div class="scanner-corner corner-bl"></div>
+                  <div class="scanner-corner corner-br"></div>
+                  <div class="scanner-tip">
+                    <i data-lucide="qr-code"></i>
+                    <span>Align barcode or QR code inside the frame</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="upload-view" class="upload-view">
+                <label for="image-file-input" class="upload-area">
+                  <i data-lucide="upload-cloud"></i>
+                  <h3>Upload Product Barcode</h3>
+                  <p>Drag & drop or click to upload a photo of a barcode/QR code</p>
+                  <input type="file" id="image-file-input" accept="image/*" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Manual Barcode Input -->
+            <div class="manual-input-box">
+              <input type="text" id="manual-barcode" placeholder="Enter barcode number manually..." />
+              <button id="btn-verify-manual" class="verify-btn">
+                <span>Verify</span>
+                <i data-lucide="shield-check"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Demo Barcodes (Quick Testing Center) -->
+          <div class="glass-card demo-card">
+            <div class="card-header">
+              <div class="header-title">
+                <i data-lucide="beaker"></i>
+                <h2>Sandbox Demo Center</h2>
+              </div>
+              <span class="badge">Click to Simulate Scan</span>
+            </div>
+            <p class="demo-description">Test different verification states instantly using these sample barcodes:</p>
+            
+            <div class="demo-grid">
+              <button class="demo-chip chip-genuine" data-barcode="8901030753123">
+                <span class="chip-dot"></span>
+                <span class="chip-text">Genuine Skincare</span>
+                <span class="chip-code">8901030753123</span>
+              </button>
+              <button class="demo-chip chip-expired" data-barcode="4006381333931">
+                <span class="chip-dot"></span>
+                <span class="chip-text">Expired Vitamin Bottle</span>
+                <span class="chip-code">4006381333931</span>
+              </button>
+              <button class="demo-chip chip-fake" data-barcode="cloned-headphones-777">
+                <span class="chip-dot"></span>
+                <span class="chip-text">Counterfeit Headphones</span>
+                <span class="chip-code">cloned-headphones-777</span>
+              </button>
+              <button class="demo-chip chip-cloned" data-barcode="cloned-skincare-123">
+                <span class="chip-dot"></span>
+                <span class="chip-text">Cloned Skincare Batch</span>
+                <span class="chip-code">cloned-skincare-123</span>
+              </button>
+              <button class="demo-chip chip-unknown" data-barcode="9990103075312">
+                <span class="chip-dot"></span>
+                <span class="chip-text">Unregistered / Unknown</span>
+                <span class="chip-code">9990103075312</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Side: Verification Details Dashboard -->
+        <section class="report-section">
+          <!-- IDLE STATE -->
+          <div class="glass-card report-idle active" id="report-idle">
+            <div class="radar-scan">
+              <div class="radar-circle circle-1"></div>
+              <div class="radar-circle circle-2"></div>
+              <div class="radar-circle circle-3"></div>
+              <i data-lucide="shield-alert" class="idle-shield"></i>
+            </div>
+            <h2>Awaiting Verification Scan</h2>
+            <p>Scan a physical barcode via camera, upload a photo, or choose one of our sandbox demo chips to generate an authenticity report.</p>
+          </div>
+
+          <!-- ACTIVE REPORT STATE -->
+          <div class="glass-card report-active" id="report-active">
+            <!-- Dynamic Top Status Header -->
+            <div class="report-status-header" id="report-status-header">
+              <div class="status-icon-wrapper">
+                <i id="status-icon" data-lucide="shield-check"></i>
+              </div>
+              <div class="status-title-area">
+                <h3 id="status-title">VERIFIED GENUINE</h3>
+                <p id="status-subtitle">Product matches manufacturer cryptography</p>
+              </div>
+            </div>
+
+            <!-- Product Summary Row -->
+            <div class="product-summary-row">
+              <div class="product-img-frame">
+                <img id="product-image" src="" alt="Product Shot" />
+              </div>
+              <div class="product-meta">
+                <span class="category-badge" id="product-category">Category</span>
+                <h2 id="product-name">Product Name</h2>
+                <h4 id="product-brand">Brand</h4>
+                <div class="barcode-copy-row">
+                  <span class="barcode-label">Barcode:</span>
+                  <code id="product-barcode-display">000000000000</code>
+                  <button id="btn-copy-barcode" class="copy-btn" title="Copy Barcode">
+                    <i data-lucide="copy"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Detailed Specifications Grid -->
+            <div class="spec-grid">
+              <div class="spec-item">
+                <span class="spec-label">Manufactured Date</span>
+                <span class="spec-value" id="spec-mfg-date">01-01-2026</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Expiry Date</span>
+                <span class="spec-value" id="spec-exp-date">01-01-2028</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Batch Code</span>
+                <span class="spec-value" id="spec-batch">BATCH-000</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Cryptographic Serial</span>
+                <span class="spec-value" id="spec-serial">SN-000-000-000</span>
+              </div>
+              <div class="spec-item full-width">
+                <span class="spec-label">Official Registered Retailer</span>
+                <span class="spec-value" id="spec-retailer">Official Brand Outlets</span>
+              </div>
+            </div>
+
+            <!-- Factory Origin Details -->
+            <div class="origin-card">
+              <div class="origin-header">
+                <i data-lucide="map-pin"></i>
+                <div>
+                  <h4>Manufacturing & Factory Origin</h4>
+                  <p id="origin-facility">Factory Facility Details</p>
+                </div>
+              </div>
+              <div class="origin-location-badge" id="origin-location">Paris, France</div>
+              
+              <!-- Sustainability Score Widget -->
+              <div class="sustainability-box">
+                <div class="sustain-header">
+                  <i data-lucide="leaf"></i>
+                  <span>Sustainability & Environmental Score</span>
+                </div>
+                <div class="sustain-score-bar">
+                  <div class="sustain-score-fill" id="sustain-fill" style="width: 80%;"></div>
+                </div>
+                <div class="sustain-score-label" id="sustain-label">8.5/10 (Eco-Conscious Plant)</div>
+              </div>
+            </div>
+
+            <!-- Safety description / warning box -->
+            <div class="alert-description-box" id="alert-desc-box">
+              <h4 id="alert-desc-title">Product Details</h4>
+              <p id="alert-desc-content">Details about the product safety and use guidelines.</p>
+            </div>
+
+            <!-- Call to Actions -->
+            <div class="report-actions">
+              <button id="btn-reset-scan" class="action-btn secondary">
+                <i data-lucide="refresh-cw"></i>
+                <span>Scan Another Product</span>
+              </button>
+              <button id="btn-report-fake" class="action-btn alert-btn hidden">
+                <i data-lucide="shield-alert"></i>
+                <span>Report Counterfeit</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- App Footer -->
+      <footer class="app-footer">
+        <p>&copy; 2026 VeriScan Inc. Secure Cryptographic Ledger Verification.</p>
+      </footer>
+    </div>
+
+    <!-- Alert Toast notifications -->
+    <div id="toast" class="toast">
+      <i data-lucide="info" id="toast-icon"></i>
+      <span id="toast-message">Notification message</span>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

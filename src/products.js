@@ -1,0 +1,70 @@
+export const productsDatabase = {
+  "8901030753123": {
+    barcode: "8901030753123",
+    name: "Lumière Organics Facial Serum",
+    brand: "Lumière Organics",
+    category: "Skincare",
+    status: "genuine", // "genuine" | "counterfeit" | "expired" | "unknown"
+    image: "/skincare.png",
+    manufacturedDate: "2026-01-10",
+    expiryDate: "2028-01-10",
+    batchNumber: "LM-SER-2026-A9",
+    serialNumber: "SN-998-102-458",
+    manufactureLocation: "Paris, France",
+    manufacturingFacility: "Lumière Lab A1, Eco-District",
+    sustainabilityScore: "9.2/10 (Eco-Friendly)",
+    officialRetailer: "Lumière Brand Store, Sephora Official",
+    details: "Dermatologically tested facial serum with pure Vitamin C and organic plant extracts. Batch manufactured with zero-carbon footprint."
+  },
+  "4006381333931": {
+    barcode: "4006381333931",
+    name: "VitaActive Daily Multivitamin",
+    brand: "VitaActive Labs",
+    category: "Health & Wellness",
+    status: "expired",
+    image: "/multivitamin.png",
+    manufacturedDate: "2024-03-15",
+    expiryDate: "2026-03-15", // Already expired (Current date in environment is July 2026)
+    batchNumber: "VA-MV-2024-X4",
+    serialNumber: "SN-102-394-098",
+    manufactureLocation: "Munich, Germany",
+    manufacturingFacility: "VitaActive Plant No. 3",
+    sustainabilityScore: "8.5/10",
+    officialRetailer: "VitaActive Direct, Guardian Pharmacy",
+    details: "Premium dietary supplement containing 24 essential vitamins and minerals. Note: Store in a cool, dry place. Do not use after expiry date."
+  },
+  "cloned-headphones-777": {
+    barcode: "cloned-headphones-777",
+    name: "Aura Pro Wireless Headphones",
+    brand: "Aura Audio",
+    category: "Electronics",
+    status: "counterfeit",
+    image: "/headphones.png",
+    manufacturedDate: "N/A (Invalid Serial)",
+    expiryDate: "N/A",
+    batchNumber: "CLONE-BATCH-00",
+    serialNumber: "SN-AURA-PRO-777 (Flagged Duplicate)",
+    manufactureLocation: "Unknown Origin",
+    manufacturingFacility: "Unlicensed Facility",
+    sustainabilityScore: "0/10",
+    officialRetailer: "None (Unregistered Seller)",
+    details: "WARNING: This serial number has been scanned 1,482 times globally. It matches a known cloned retail barcode template. The product structure, electronics, and warranty are counterfeit."
+  },
+  "cloned-skincare-123": {
+    barcode: "cloned-skincare-123",
+    name: "Lumière Organics Facial Serum (SUSPECTED FAKE)",
+    brand: "Lumière Organics",
+    category: "Skincare",
+    status: "counterfeit",
+    image: "/skincare.png",
+    manufacturedDate: "N/A",
+    expiryDate: "N/A",
+    batchNumber: "UNKNOWN-BATCH",
+    serialNumber: "SN-998-102-458 (Duplicate)",
+    manufactureLocation: "Unknown Origin",
+    manufacturingFacility: "Unverified Lab",
+    sustainabilityScore: "N/A",
+    officialRetailer: "None",
+    details: "WARNING: This product attempts to replicate the serial number of a genuine Lumière Organic Serum (SN-998-102-458), but the cryptographic hash verification failed. Highly likely to contain unregulated chemical substitutes."
+  }
+};
